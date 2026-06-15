@@ -31,11 +31,11 @@ def index() -> FileResponse:
     return FileResponse(ROOT / "index.html")
 
 
-@app.get("/main.js")
+@app.get("/api/assets/main.js")
 def main_js() -> FileResponse:
     return FileResponse(ROOT / "main.js", media_type="application/javascript")
 
 
-@app.get("/styles.css")
+@app.get("/api/assets/styles.css")
 def styles_css() -> FileResponse:
     return FileResponse(ROOT / "styles.css", media_type="text/css")
