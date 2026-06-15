@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Robot Framework Web Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <span class="kicker">Robot Framework Web Console</span>
+          <h1>电池回归与报告中心</h1>
+        </div>
+        <div class="top-meta">
+          <div><span>执行模式</span><strong id="modeLabel">模拟场景</strong></div>
+          <div><span>套件</span><strong id="suiteLabel">regression</strong></div>
+        </div>
+      </header>
+
+      <div class="content-grid">
+        <section class="module config-card">
+          <div class="module-head">
+            <span class="chip">Config</span>
+            <h2>执行配置</h2>
+          </div>
+
+          <div class="selector-group" id="modeSwitch">
+            <button data-mode="scenario" class="active">模拟场景</button>
+            <button data-mode="manual">手动输入</button>
+            <button data-mode="device">真实设备</button>
+          </div>
+
+          <label>
+            套件类型
+            <select id="suiteName"></select>
+          </label>
+
+          <div id="scenarioBox">
+            <label>
+              场景
+              <select id="scenarioSelect"></select>
+            </label>
+            <div class="preview" id="scenarioPreview"></div>
+          </div>
+
+          <div id="manualBox" class="hidden">
+            <div class="form-grid">
+              <label>OCV<input type="number" name="ocv_v" step="0.01" value="3.88" /></label>
+              <label>充电电流<input type="number" name="charge_current_a" step="0.01" value="1.10" /></label>
+              <label>充电截止电压<input type="number" name="charge_end_voltage_v" step="0.01" value="4.18" /></label>
+              <label>放电截止电压<input type="number" name="discharge_end_voltage_v" step="0.01" value="3.26" /></label>
+              <label>温度<input type="number" name="temperature_c" step="0.1" value="30.8" /></label>
+            </div>
+          </div>
+
+          <div id="deviceBox" class="hidden">
+            <div class="form-grid">
+              <label>设备类型<select id="deviceType"></select></label>
+              <label>连接地址<input type="text" id="deviceEndpoint" value="COM4 / dev/ttyUSB0 / TCPIP::192.168.0.12::INSTR" /></label>
+              <label>波特率<input type="number" id="deviceBaudrate" value="115200" /></label>
+              <label>备注<input type="text" id="deviceNote" value="接入真实设备前的预演配置" /></label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="runButton" class="primary">执行套件</button>
+            <button id="exportButton" class="secondary" disabled>导出结果</button>
+            <button id="exportHtmlButton" class="secondary" disabled>导出 HTML</button>
+          </div>
+        </section>
+
+        <section class="module status-card">
+          <div class="module-head">
+            <span class="chip">Report</span>
+            <h2>结果与日志预览</h2>
+          </div>
+
+          <div class="summary" id="summaryBox">
+            <div class="badge idle">待执行</div>
+            <h3>等待执行</h3>
+            <p>执行后这里会显示业务结果、预期结果、结果文件路径和日志摘要。</p>
+          </div>
+
+          <div class="keyword-list" id="keywordList"></div>
+        </section>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+  </html>
